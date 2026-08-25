@@ -10,3 +10,9 @@ Features
 5. /save — writes the full transcript to a timestamped JSON file
 6. /load_pdf <path> — reads a PDF and uses its text as reference context for the rest of the conversation
 
+Cost Math
+1 giliran chat (~1.500 token in, ~300 token out) ≈ $0.009
+1 sesi latihan (~15 giliran) ≈ $0.135
+1 minggu (~4 sesi) ≈ $0.54
+1 bulan (~4.3 minggu) ≈ $2.32
+
