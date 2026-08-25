@@ -117,25 +117,19 @@ while True:
 
         if "Error:" not in context and "Gagal" not in context:
             print(f"Bot: Berhasil memuat dokumen! Total {len(context)} karakter terbaca.\n")
+            # Sisipkan PDF ke history HANYA SEKALI di sini, bukan tiap giliran,
+            # supaya tidak terduplikasi terus-menerus dan boros token.
+            history.append({
+                "role": "user",
+                "content": f'Reference document:\n"""\n{context}\n"""',
+            })
+            history.append({
+                "role": "assistant",
+                "content": "Dokumen diterima. Silakan lanjutkan pertanyaan Anda.",
+            })
         else:
             print(f"Bot: {context}\n")
             context = ""
         continue
 
-    # Kalau ada PDF yang sedang aktif, sisipkan isinya ke pesan user
-    # supaya Claude bisa menjawab berdasarkan dokumen tersebut.
-    if context:
-        user_message = f'Reference document:\n"""\n{context}\n"""\n\nQuestion: {user}'
-    else:
-        user_message = user
-
-    history.append({"role": "user", "content": user_message})
-
-    try:
-        reply = ask_llm(history)
-    except anthropic.APIError as e:
-        print(f"\n[error] API call failed: {e}", file=sys.stderr)
-        history.pop()
-        continue
-
-    history.append({"role": "assistant", "content": reply})
+    history.append({"role": "user", "content": user})
